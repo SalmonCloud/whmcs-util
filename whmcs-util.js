@@ -90,3 +90,59 @@ async function enableRecalculate(serviceId, csrfToken) {
     const payload = await buildPayload(html, csrfToken);
     await sendPostRequest(serviceId, payload);
 }
+
+async function main() {
+    const CSRF_TOKEN = prompt("1. Perform a POST request with your browser console open, e.g. submit a form.\n",
+    "2. Check the request header and copy the value of the token header.\n",
+    "3. Paste the token in this window.\n");
+    // TODO: LOW PRIORITY. Determine if CSRF token has expired and get a new one if so.
+
+    // TODO: Implement an input and a loop to iterate over a range of services.
+    const ranges = prompt("Please enter IDs of services whose prices are to be recalculated:\n",
+    "Format: A single service ID for one service only.\n",
+    'Use "-" to connect two ends of a range (both ends included).\n',
+    'Use "," to separate ranges.\n',
+    "Example: 102,1001-1005\n");
+
+    arrRange = ranges.split(",");
+    if (!checkRangeSyntax(arrRange)) {
+        console.log("Please check your range syntax and try again!");
+        return;
+    }
+
+    for (let i = 0; i < arrRange.length; i++) {
+        const strRange = arrRange[i];
+        // TODO: Parse HTML to determine if the price of service should be recalculated.
+        if (/^[0-9]+$/.test(strRange)) {
+            // strRange is a single number, i.e. strRange == serviceId.
+            await enableRecalculate(strRange, CSRF_TOKEN);
+        }
+        else {
+            // strRange is a range of service IDs.
+            const arrStartEnd = strRange.split("-");
+            const start = Number(arrStartEnd[0]);
+            const end = Number(arrStartEnd[1]);
+
+            for (let serviceId = start; i <= end; i++) {
+                await enableRecalculate(serviceId, CSRF_TOKEN);
+            }
+        }
+    }
+}
+
+main();
+
+// fetch(window.location.href, {
+//     method: "POST",
+//     headers: {
+//         "Content-Type": "application/x-www-form-urlencoded" // or "application/json"
+//     },
+//     body: params.toString()
+// })
+//     .then(response => {
+//         console.log("Status:", response.status);
+//         console.log("Headers", [...response.headers.entries()]);
+//         return response.text();
+// })
+//     .then(html => console.log(html))
+//     .catch(error => console.error(error));
