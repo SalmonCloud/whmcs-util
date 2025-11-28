@@ -7,6 +7,20 @@
 
 const TARGET_URL_PREFIX = "https://billing.salmoncloud.co.uk/7yUbERQ2Em9V49zN/clientsservices.php?id=";
 
+function checkRangeSyntax(arrRange) {
+    for (let i = 0; i < arrRange.length; i++) {
+        const range = arrRange[i];
+        if (/^[0-9]+$/.test(range)) {
+            continue;
+        }
+        if (/^[0-9]+-[0-9]+$/.test(range)) {
+            continue;
+        }
+        return false;
+    }
+    return true;
+}
+
 async function sendGetRequest(serviceId) {
     const targetUrl = TARGET_URL_PREFIX + serviceId;
     console.log("Sending GET request to " + serviceId + "...");
