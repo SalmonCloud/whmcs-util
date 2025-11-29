@@ -127,7 +127,7 @@ async function main() {
     'Use "," to separate ranges.\n',
     "Example: 102,1001-1005\n");
 
-    arrRange = ranges.split(",");
+    const arrRange = ranges.split(",");
     if (!checkRangeSyntax(arrRange)) {
         console.log("Please check your range syntax and try again!");
         return;
