@@ -146,7 +146,7 @@ async function main() {
             const start = Number(arrStartEnd[0]);
             const end = Number(arrStartEnd[1]);
 
-            for (let serviceId = start; i <= end; i++) {
+            for (let serviceId = start; serviceId <= end; serviceId++) {
                 await enableRecalculate(serviceId, CSRF_TOKEN);
             }
         }
