@@ -23,6 +23,12 @@ function checkRangeSyntax(arrRange) {
     return true;
 }
 
+// Exports this only when executed by Node.
+// Keeps the exports untouched when in a browser.
+if (typeof module !== "undefined" && typeof module.exports !== "undefined") {
+    module.exports = checkRangeSyntax;
+}
+
 async function sendGetRequest(serviceId) {
     const targetUrl = TARGET_URL_PREFIX + serviceId;
     console.log("Sending GET request to " + serviceId + "...");
