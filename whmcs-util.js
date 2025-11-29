@@ -8,8 +8,10 @@
 const TARGET_URL_PREFIX = "https://billing.salmoncloud.co.uk/7yUbERQ2Em9V49zN/clientsservices.php?id=";
 
 function checkRangeSyntax(arrRange) {
+    console.assert(Array.isArray(arrRange), "arrRange is %o", arrRange);
     for (let i = 0; i < arrRange.length; i++) {
         const range = arrRange[i];
+        console.assert(typeof range === "string", "range is %o", range);
         if (/^[0-9]+$/.test(range)) {
             continue;
         }
@@ -100,6 +102,7 @@ async function sendPostRequest(serviceId, requestBody) {
 }
 
 async function enableRecalculate(serviceId, csrfToken) {
+    console.assert(typeof serviceId === "string", "serviceId is %o", serviceId);
     const html = await sendGetRequest(serviceId);
     const payload = await buildPayload(html, csrfToken);
     await sendPostRequest(serviceId, payload);
