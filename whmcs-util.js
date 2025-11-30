@@ -151,17 +151,21 @@ async function enableRecalculate(serviceId, csrfToken) {
 }
 
 async function main() {
-    const CSRF_TOKEN = prompt("1. Perform a POST request with your browser console open, e.g. submit a form.\n",
-    "2. Check the request header and copy the value of the token header.\n",
-    "3. Paste the token in this window.\n");
+    const CSRF_TOKEN = prompt(
+        "1. Perform a POST request with your browser console open, e.g. submit a form.\n" +
+        "2. Check the request header and copy the value of the token header.\n" +
+        "3. Paste the token in this window."
+    );
     // TODO: LOW PRIORITY. Determine if CSRF token has expired and get a new one if so.
 
     // TODO: Implement an input and a loop to iterate over a range of services.
-    const ranges = prompt("Please enter IDs of services whose prices are to be recalculated:\n",
-    "Format: A single service ID for one service only.\n",
-    'Use "-" to connect two ends of a range (both ends included).\n',
-    'Use "," to separate ranges.\n',
-    "Example: 102,1001-1005\n");
+    const ranges = prompt(
+        "Please enter IDs of services whose prices are to be recalculated:\n" +
+        "Syntax: A single service ID for one service only.\n" +
+        '        Use "-" to connect two ends of a range (both ends included).\n' +
+        '        Use "," to separate ranges.\n' +
+        "Example: 102,1001-1005"
+    );
 
     const arrRange = ranges.split(",");
     if (!checkRangeSyntax(arrRange)) {
