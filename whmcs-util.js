@@ -51,39 +51,75 @@ async function sendGetRequest(serviceId) {
 
 async function buildPayload(html, csrfToken) {
     const doc = (new DOMParser()).parseFromString(html, "text/html");
-    // TODO: Parse doc to dynamically build payload.
+    let trafficOption;
+    if (doc.querySelector('select[name="configoption[21]"]')) {
+        trafficOption = "configoption[21]";
+    } else {
+        trafficOption = "configoption[22]";
+    }
+    //console.log(trafficOption);
+
+    const selectors = {
+        "regdate": 'input[name="regdate"]',
+        "packageid": 'select[name="packageid"]',
+        "qty": 'input[name="qty"]',
+        "firstpaymentamount": 'input[name="firstpaymentamount"]',
+        "server": 'select[name="server"]',
+        "amount": 'input[name="amount"]',
+        "domain": 'input[name="domain"]',
+        "nextduedate": 'input[name="nextduedate"]',
+        "dedicatedip": 'input[name="dedicatedip"]',
+        "termination_date": 'input[name="termination_date"]',
+        "username": 'input[name="username"]',
+        "billingcycle": 'select[name="billingcycle"]',
+        "password": 'input[name="password"]',
+        "paymentmethod": 'select[name="paymentmethod"]',
+        "domainstatus": 'select[name="domainstatus"]',
+        "promoid": 'select[name="promoid"]',
+        "configoption[23]": 'input[name="configoption[23]"]', // Storage
+        [trafficOption]: 'select[name="' + trafficOption + '"]',
+        // Monthly traffic have different options for different regions.
+        "configoption[14]": 'select[name="configoption[14]"]', // IPv4 addresses
+        "modulefields[0]": 'input[name="modulefields[0]"]', // Server ID
+        "subscriptionid": 'input[name="subscriptionid"]',
+        "overidesuspenduntil": 'input[name="overidesuspenduntil"]',
+        "autoterminatereason": 'input[name="autoterminatereason"]',
+        "notes": 'textarea[name="notes"]',
+    }
+    //console.log(selectors);
 
     const payload = new URLSearchParams({
-        token: csrfToken,
-        __fpfrm1: "1",
-        regdate: "2025-10-26",
-        oldpackageid: "1",
-        packageid: "1",
-        qty: "1",
-        firstpaymentamount: "3.65",
-        server: "1",
-        amount: "76.00",
-        autorecalc: "on",
-        domain: "TGTrafficMonitorBot",
-        oldnextduedate: "2027-10-01",
-        nextduedate: "2027-10-01",
-        dedicatedip: "104.234.4.18",
-        termination_date: "",
-        username: "",
-        billingcycle: "Monthly",
-        password: "48f#PnX(Dp8t6G",
-        paymentmethod: "stripe",
-        domainstatus: "Active",
-        promoid: "0",
-        "configoption[23]": "10",
-        "configoption[22]": "135",
-        "configoption[14]": "77",
-        "modulefields[0]": "935",
-        subscriptionid: "",
-        overidesuspenduntil: "",
-        autoterminatereason: "",
-        notes: "",
+        "token": csrfToken,
+        "__fpfrm1": "1",
+        "regdate": doc.querySelector(selectors["regdate"]).value,
+        "oldpackageid": doc.querySelector(selectors["packageid"]).value,
+        "packageid": doc.querySelector(selectors["packageid"]).value,
+        "qty": doc.querySelector(selectors["qty"]).value,
+        "firstpaymentamount": doc.querySelector(selectors["firstpaymentamount"]).value,
+        "server": doc.querySelector(selectors["server"]).value,
+        "amount": doc.querySelector(selectors["amount"]).value,
+        "autorecalc": "on",
+        "domain": doc.querySelector(selectors["domain"]).value,
+        "oldnextduedate": doc.querySelector(selectors["nextduedate"]).value,
+        "nextduedate": doc.querySelector(selectors["nextduedate"]).value,
+        "dedicatedip": doc.querySelector(selectors["dedicatedip"]).value,
+        "termination_date": doc.querySelector(selectors["termination_date"]).value,
+        "username": doc.querySelector(selectors["username"]).value,
+        "billingcycle": doc.querySelector(selectors["billingcycle"]).value,
+        "password": doc.querySelector(selectors["password"]).value,
+        "paymentmethod": doc.querySelector(selectors["paymentmethod"]).value,
+        "domainstatus": doc.querySelector(selectors["domainstatus"]).value,
+        "promoid": doc.querySelector(selectors["promoid"]).value,
+        "configoption[23]": doc.querySelector(selectors["configoption[23]"]).value,
+        [trafficOption]: doc.querySelector(selectors[trafficOption]).value,
+        "configoption[14]": doc.querySelector(selectors["configoption[14]"]).value,
+        "modulefields[0]": doc.querySelector(selectors["modulefields[0]"]).value,
+        "subscriptionid": doc.querySelector(selectors["subscriptionid"]).value,
+        "overidesuspenduntil": doc.querySelector(selectors["overidesuspenduntil"]).value,
+        "autoterminatereason": doc.querySelector(selectors["autoterminatereason"]).value,
+        "notes": doc.querySelector(selectors["notes"]).value,
     });
+    //console.log(payload);
     return payload;
 }
 
