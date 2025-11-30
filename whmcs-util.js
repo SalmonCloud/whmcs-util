@@ -32,8 +32,7 @@ async function sendGetRequest(serviceId) {
                 "Accept": "text/html"
             }
         });
-        console.log("Service ID", serviceId, "GET request", "HTTP Status:", response.status);
-        console.log("Service ID", serviceId, "GET request", "Response Headers:", [...response.headers.entries()]);
+        console.log("Service ID", serviceId, "GET request", "HTTP status:", response.status);
 
         return await response.text();
     } catch (error) {
@@ -124,8 +123,7 @@ async function sendPostRequest(serviceId, requestBody) {
             },
             body: requestBody.toString()
         });
-        console.log("HTTP Status:", response.status);
-        console.log("Response Headers:", [...response.headers.entries()]);
+        console.log("Service ID", serviceId, "POST request", "HTTP status:", response.status);
     } catch (error) {
         console.error(error);
     }
