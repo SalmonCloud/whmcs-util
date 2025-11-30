@@ -1,10 +1,3 @@
-// Due to the lack of control structure,
-// the current one only works with Roger's traffic bot VPS page.
-// Visit the URL below and test the script in your browser console.
-//
-// https://billing.salmoncloud.co.uk/7yUbERQ2Em9V49zN/clientsservices.php?id=1003
-//
-
 const TARGET_URL_PREFIX = "https://billing.salmoncloud.co.uk/7yUbERQ2Em9V49zN/clientsservices.php?id=";
 
 function checkRangeSyntax(arrRange) {
@@ -57,7 +50,6 @@ async function buildPayload(html, csrfToken) {
     } else {
         trafficOption = "configoption[22]";
     }
-    //console.log(trafficOption);
 
     const selectors = {
         "regdate": 'input[name="regdate"]',
@@ -86,7 +78,6 @@ async function buildPayload(html, csrfToken) {
         "autoterminatereason": 'input[name="autoterminatereason"]',
         "notes": 'textarea[name="notes"]',
     }
-    //console.log(selectors);
 
     const payload = new URLSearchParams({
         "token": csrfToken,
@@ -119,7 +110,6 @@ async function buildPayload(html, csrfToken) {
         "autoterminatereason": doc.querySelector(selectors["autoterminatereason"]).value,
         "notes": doc.querySelector(selectors["notes"]).value,
     });
-    //console.log(payload);
     return payload;
 }
 
@@ -136,8 +126,6 @@ async function sendPostRequest(serviceId, requestBody) {
         });
         console.log("HTTP Status:", response.status);
         console.log("Response Headers:", [...response.headers.entries()]);
-
-        // return response.text();
     } catch (error) {
         console.error(error);
     }
@@ -158,7 +146,6 @@ async function main() {
     );
     // TODO: LOW PRIORITY. Determine if CSRF token has expired and get a new one if so.
 
-    // TODO: Implement an input and a loop to iterate over a range of services.
     const ranges = prompt(
         "Please enter IDs of services whose prices are to be recalculated:\n" +
         "Syntax: A single service ID for one service only.\n" +
@@ -194,18 +181,3 @@ async function main() {
 }
 
 main();
-
-// fetch(window.location.href, {
-//     method: "POST",
-//     headers: {
-//         "Content-Type": "application/x-www-form-urlencoded" // or "application/json"
-//     },
-//     body: params.toString()
-// })
-//     .then(response => {
-//         console.log("Status:", response.status);
-//         console.log("Headers", [...response.headers.entries()]);
-//         return response.text();
-// })
-//     .then(html => console.log(html))
-//     .catch(error => console.error(error));
